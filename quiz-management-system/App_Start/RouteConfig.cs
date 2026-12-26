@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Web;
 using System.Web.Routing;
 using Microsoft.AspNet.FriendlyUrls;
 
@@ -10,9 +7,25 @@ namespace QuizManagementSystem
     {
         public static void RegisterRoutes(RouteCollection routes)
         {
-            var settings = new FriendlyUrlSettings();
-            settings.AutoRedirectMode = RedirectMode.Permanent;
-            routes.EnableFriendlyUrls(settings);
+            RegisterLegacyPage(routes, "Admin", "Dashboard");
+            RegisterLegacyPage(routes, "Admin", "AllQuizzes");
+            RegisterLegacyPage(routes, "Admin", "AddStudent");
+            RegisterLegacyPage(routes, "Admin", "CreateQuiz");
+            RegisterLegacyPage(routes, "Admin", "QuizQuestions");
+            RegisterLegacyPage(routes, "Admin", "Results");
+            RegisterLegacyPage(routes, "Student", "Home");
+            RegisterLegacyPage(routes, "Student", "StartQuiz");
+            RegisterLegacyPage(routes, "Student", "Success");
+            RegisterLegacyPage(routes, "Account", "Login");
+
+            routes.EnableFriendlyUrls(new FriendlyUrlSettings { AutoRedirectMode = RedirectMode.Permanent });
+        }
+
+        private static void RegisterLegacyPage(RouteCollection routes, string role, string page)
+        {
+            var path = $"~/Pages/{role}/{page}.aspx";
+            routes.MapPageRoute(page, "Src/" + page, path);
+            routes.MapPageRoute(page + "AsPx", "Src/" + page + ".aspx", path);
         }
     }
 }

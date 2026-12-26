@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
@@ -65,9 +65,6 @@
       <Private>True</Private>
       <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.1\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
     </Reference>
-    <Reference Include="AspNet.ScriptManager.jQuery">
-      <HintPath>..\packages\AspNet.ScriptManager.jQuery.3.4.1\lib\net45\AspNet.ScriptManager.jQuery.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.ScriptManager.MSAjax">
       <HintPath>..\packages\Microsoft.AspNet.ScriptManager.MSAjax.5.0.0\lib\net45\Microsoft.ScriptManager.MSAjax.dll</HintPath>
     </Reference>
@@ -103,8 +100,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Default.aspx" />
-    <Content Include="Src\AddStudent.aspx" />
-    <Content Include="Src\AllQuizzes.aspx" />
+    <Content Include="Pages\Admin\AddStudent.aspx" />
+    <Content Include="Pages\Admin\AllQuizzes.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
@@ -122,13 +119,23 @@
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\Site.css" />
+    <Content Include="Content\Quiz.css" />
+    <Content Include="Content\bootstrap-icons.woff2" />
+    <Content Include="Content\bootstrap-icons.LICENSE.txt" />
+    <Content Include="Controls\AdminNavigation.ascx" />
+    <Content Include="Controls\QuizPagination.ascx" />
+    <Content Include="Controls\SignOut.ascx" />
+    <Content Include="Controls\DeleteConfirmation.ascx" />
+    <Content Include="Scripts\quiz-ui.js" />
+    <Content Include="Scripts\quiz-account-menu.js" />
+    <Content Include="Scripts\quiz-calendar.js" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
-    <Content Include="Src\Home.aspx" />
-    <Content Include="Src\Login.aspx" />
-    <Content Include="Src\Dashboard.aspx" />
-    <Content Include="Src\CreateQuiz.aspx" />
-    <Content Include="Src\QuizQuestions.aspx" />
+    <Content Include="Pages\Student\Home.aspx" />
+    <Content Include="Pages\Account\Login.aspx" />
+    <Content Include="Pages\Admin\Dashboard.aspx" />
+    <Content Include="Pages\Admin\CreateQuiz.aspx" />
+    <Content Include="Pages\Admin\QuizQuestions.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -157,11 +164,6 @@
     <Content Include="Content\bootstrap-grid.rtl.css.map" />
     <Content Include="Content\bootstrap-grid.min.css.map" />
     <Content Include="Content\bootstrap-grid.css.map" />
-    <None Include="Scripts\jquery-3.4.1.intellisense.js" />
-    <Content Include="Scripts\jquery-3.4.1.js" />
-    <Content Include="Scripts\jquery-3.4.1.min.js" />
-    <Content Include="Scripts\jquery-3.4.1.slim.js" />
-    <Content Include="Scripts\jquery-3.4.1.slim.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Scripts\WebForms\DetailsView.js" />
     <Content Include="Scripts\WebForms\Focus.js" />
@@ -185,69 +187,80 @@
     <Content Include="Scripts\WebForms\WebParts.js" />
     <Content Include="Scripts\WebForms\WebUIValidation.js" />
     <Content Include="Site.Master" />
-    <Content Include="Src\Results.aspx" />
-    <Content Include="Src\StartQuiz.aspx" />
-    <Content Include="Src\Success.aspx" />
+    <Content Include="Pages\Admin\Results.aspx" />
+    <Content Include="Pages\Student\StartQuiz.aspx" />
+    <Content Include="Pages\Student\Success.aspx" />
     <Content Include="ViewSwitcher.ascx" />
     <Content Include="Web.config" />
     <Content Include="Bundle.config" />
     <Content Include="Site.Mobile.Master" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Src\AddStudent.aspx.cs">
+    <Compile Include="Pages\Admin\AddStudent.aspx.cs">
       <DependentUpon>AddStudent.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Src\AddStudent.aspx.designer.cs">
+    <Compile Include="Pages\Admin\AddStudent.aspx.designer.cs">
       <DependentUpon>AddStudent.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Src\AllQuizzes.aspx.cs">
+    <Compile Include="Pages\Admin\AllQuizzes.aspx.cs">
       <DependentUpon>AllQuizzes.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Src\AllQuizzes.aspx.designer.cs">
+    <Compile Include="Pages\Admin\AllQuizzes.aspx.designer.cs">
       <DependentUpon>AllQuizzes.aspx</DependentUpon>
     </Compile>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
-    <Compile Include="DBHelper.cs" />
+    <Compile Include="Pages\AuthenticatedPage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Data\Database.cs" />
+    <Compile Include="Data\UserRepository.cs" />
+    <Compile Include="Models\QuizDraft.cs" />
+    <Compile Include="Pages\Admin\QuizForm.cs" />
+    <Compile Include="Data\QuizWriter.cs" />
+    <Compile Include="Data\QuizRepository.cs" />
+    <Compile Include="Services\QuizScorer.cs" />
+    <Compile Include="Security\PasswordHasher.cs" />
+    <Compile Include="Data\PasswordMigration.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Src\Home.aspx.cs">
+    <Compile Include="Pages\Student\Home.aspx.cs">
       <DependentUpon>Home.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Src\Home.aspx.designer.cs">
+    <Compile Include="Pages\Student\Home.aspx.designer.cs">
       <DependentUpon>Home.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Src\Login.aspx.cs">
+    <Compile Include="Pages\Account\Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Src\Login.aspx.designer.cs">
+    <Compile Include="Pages\Account\Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Src\Dashboard.aspx.cs">
+    <Compile Include="Pages\Admin\Dashboard.aspx.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Src\Dashboard.aspx.designer.cs">
+    <Compile Include="Pages\Admin\Dashboard.aspx.designer.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Src\CreateQuiz.aspx.cs">
+    <Compile Include="Pages\Admin\CreateQuiz.aspx.cs">
       <DependentUpon>CreateQuiz.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Src\CreateQuiz.aspx.designer.cs">
+    <Compile Include="Pages\Admin\CreateQuiz.aspx.designer.cs">
       <DependentUpon>CreateQuiz.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Src\QuizQuestions.aspx.cs">
+    <Compile Include="Pages\Admin\QuizQuestions.aspx.cs">
       <DependentUpon>QuizQuestions.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Src\QuizQuestions.aspx.designer.cs">
+    <Compile Include="Pages\Admin\QuizQuestions.aspx.designer.cs">
       <DependentUpon>QuizQuestions.aspx</DependentUpon>
     </Compile>
     <Compile Include="Site.Master.cs">
@@ -264,25 +277,25 @@
     <Compile Include="Site.Mobile.Master.designer.cs">
       <DependentUpon>Site.Mobile.Master</DependentUpon>
     </Compile>
-    <Compile Include="Src\Results.aspx.cs">
+    <Compile Include="Pages\Admin\Results.aspx.cs">
       <DependentUpon>Results.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Src\Results.aspx.designer.cs">
+    <Compile Include="Pages\Admin\Results.aspx.designer.cs">
       <DependentUpon>Results.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Src\StartQuiz.aspx.cs">
+    <Compile Include="Pages\Student\StartQuiz.aspx.cs">
       <DependentUpon>StartQuiz.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Src\StartQuiz.aspx.designer.cs">
+    <Compile Include="Pages\Student\StartQuiz.aspx.designer.cs">
       <DependentUpon>StartQuiz.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Src\Success.aspx.cs">
+    <Compile Include="Pages\Student\Success.aspx.cs">
       <DependentUpon>Success.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Src\Success.aspx.designer.cs">
+    <Compile Include="Pages\Student\Success.aspx.designer.cs">
       <DependentUpon>Success.aspx</DependentUpon>
     </Compile>
     <Compile Include="ViewSwitcher.ascx.cs">
@@ -298,8 +311,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
-    <Content Include="Scripts\jquery-3.4.1.slim.min.map" />
-    <Content Include="Scripts\jquery-3.4.1.min.map" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -338,11 +349,4 @@
     </PropertyGroup>
     <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
   </Target>
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

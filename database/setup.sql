@@ -16,7 +16,7 @@ BEGIN
     CREATE TABLE dbo.users (
         id int IDENTITY(1, 1) PRIMARY KEY,
         username varchar(255) NOT NULL,
-        [password] varchar(255) NOT NULL,
+        password_hash varchar(255) NOT NULL,
         created_at datetime NULL DEFAULT GETDATE(),
         updated_at datetime NULL DEFAULT GETDATE(),
         is_admin bit NULL DEFAULT 0
